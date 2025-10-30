@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Primatiza - Quiz</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style (2).css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  
+  
+</head>
+<body>
+
+
+
+  <!-- Fundo premium da floresta (totalmente offline) -->
+  <div class="pixel-forest" aria-hidden="true">
+    <div class="gradient-sky"></div>
+    <div class="mountains"></div>
+    <div class="trees-medium"></div>
+    <div class="trees-close"></div>
+    <div class="particles"></div>
+    <div class="godrays"></div>
+    <div class="fog"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Ranking fixo -->
+  <div id="ranking" class="ranking">
+  <div class="ranking-header">
+    <h3>Ranking</h3>
+    <button id="toggle-ranking-btn" class="toggle-ranking-btn" aria-label="Alternar ranking">▲</button>
+  </div>
+  
+  <div id="ranking-list"><p>Nenhum registro ainda</p></div>
+  <button id="clear-ranking-btn" class="clear-btn">Limpar</button>
+</div>
+
+
+  <!-- Combo -->
+  <div class="combo-container" aria-live="polite">
+    <div id="combo-icon" class="combo-icon" role="status">
+      <span id="combo-emoji"></span>
+      <div id="combo-text" class="combo-text"></div>
+    </div>
+  </div>
+
+  <!-- Tela de Início -->
+  <div class="start-screen" id="start-screen">
+    <div class="start-container">
+      <h1>Primatiza</h1>
+      <p>Teste seus conhecimentos em diversas áreas do conhecimento!</p>
+      <input type="text" id="player-name" placeholder="Digite seu nome" maxlength="20" class="name-input" aria-label="Nome do jogador">
+      <input type="text" id="player-grade" placeholder="Digite sua série (ex: 1º ano)" maxlength="20" class="name-input" aria-label="Série do ensino médio">
+      <div class="avatar-selector">
+  <p>Escolha seu avatar:</p>
+  <div class="avatar-options">
+    <img src="assets/avatars/Avatar Negro.png" alt="Negro curto" class="avatar-option" data-avatar="Avatar Negro.png">
+    <img src="assets/avatars/Avatar Branco.png" alt="Branco preto" class="avatar-option" data-avatar="Avatar Branco.png">
+   
+  </div>
+</div>
+      <button id="start-btn" class="primary-btn">Iniciar Jogo</button>
+
+      
+    </div>
+  </div>
+
+  <!-- Tela do Jogo -->
+  <div class="quiz-app" id="quiz-app" style="display: none;">
+    
+
+    <header>
+      <div class="logo">Primatiza</div>
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+        <span class="progress-text">Pergunta <span id="current-question">0</span>/<span id="total-questions">0</span></span>
+      </div>
+    </header>
+
+    <main>
+      <div class="question-container">
+        <div class="question-box">
+          <p id="question-text">Preparado para o desafio?</p>
+          <div id="question-image"></div>
+          <div id="explanation" class="explanation" aria-live="polite"></div>
+        </div>
+        <div id="options-container" class="options-grid"></div>
+      </div>
+
+      <div class="action-area">
+        <div class="score-container">
+          <span id="score-display">Pontuação: <span>0</span></span>
+          <div class="timer" id="timer" aria-live="polite">15s</div>
+        </div>
+        <button id="action-btn" class="primary-btn">Próxima</button>
+      </div>
+    </main>
+
+    <div class="notification" id="notification" role="alert"></div>
+  </div>
+
+  <!-- Tela de Resultado -->
+  <div class="result-screen" id="result-screen" style="display: none;">
+    <div class="result-container">
+      <h2>Jogo Concluído!</h2>
+      <div class="result-score" id="final-score">0/0</div>
+      <div class="result-message" id="result-message"></div>
+      <div id="category-performance" class="category-performance"></div>
+
+      <button id="restart-btn" class="primary-btn">Jogar Novamente</button>
+      <button id="new-quiz-btn" class="secondary-btn">Novo Jogo</button>
+    </div>
+  </div>
+
+  <!-- Sons -->
+  <audio id="correct-sound" src="sounds/correct.mp3"></audio>
+  <audio id="wrong-sound" src="sounds/wrong.mp3"></audio>
+  <audio id="levelup-sound" src="sounds/levelup.mp3"></audio>
+  <audio id="start-sound" src="sounds/start.mp3"></audio>
+  
+
+  <script src="script (4).js"></script>
+</body>
+</html>
